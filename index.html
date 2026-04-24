@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="/musicplayer/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- HEADING -->
+    <header class="heading">
+      <h1><span class="dot"></span>TrySong</h1>
+      <button id="toggle-theme">
+        <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        Toggle Theme
+      </button>
+    </header>
+
+    <!-- MAIN -->
+    <main class="container">
+      <!-- 1. ALL SONGS -->
+      <section class="section" id="all-songs-div">
+        <div class="section-header">
+          <span class="section-title">All Songs</span>
+          <span class="section-title" id="song-count" style="color: var(--accent)">0 tracks</span>
+        </div>
+        <div class="search-filter-bar">
+          <input class="search-input" id="song-search" type="text" placeholder="Search songs…" />
+          <select class="genre-filter" id="genre-filter">
+            <option value="all">All Genres</option>
+            <option value="Pop">Pop</option>
+            <option value="Rock">Rock</option>
+            <option value="Hip-Hop">Hip-Hop</option>
+            <option value="Jazz">Jazz</option>
+            <option value="Electronic">Electronic</option>
+            <option value="Classical">Classical</option>
+          </select>
+        </div>
+        <ul id="song-list"></ul>
+      </section>
+
+      <!-- 2. SONG CARD -->
+      <section class="section" id="card-div">
+        <div class="section-header">
+          <span class="section-title">Now Playing</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--accent)" style="animation: pulse 2s infinite"><circle cx="12" cy="12" r="8" /></svg>
+        </div>
+        <div class="card-content">
+          <div class="album-art-wrapper" id="album-art-wrapper">
+            <span id="album-emoji">🎵</span>
+            <img id="current-song-img" src="" alt="Album Art" />
+          </div>
+          <div class="current-song-details">
+            <div id="current-song-name">Select a song</div>
+            <div id="current-song-artist">—</div>
+          </div>
+          <div class="progress-bar-wrapper">
+            <div class="progress-bar" id="progress-bar">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-times">
+              <span id="time-current">0:00</span>
+              <span id="time-total">0:00</span>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="ctrl-btn" id="prev-btn" title="Previous">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" /></svg>
+            </button>
+            <button class="play-btn" id="play-btn">
+              <svg id="play-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+            </button>
+            <button class="ctrl-btn" id="next-btn" title="Next">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6h2v12h-2z" /></svg>
+            </button>
+          </div>
+          <div class="playlist-add-row">
+            <select class="playlist-select" id="playlist-select-card">
+              <option value="">Select Playlist</option>
+            </select>
+            <button id="add-to-playlist-btn">+ Add</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PLAYLIST -->
+      <section class="section" id="playlist-div">
+        <div class="section-header">
+          <span class="section-title">Playlists</span>
+          <span class="section-title" id="playlist-count" style="color: var(--accent2)">0 lists</span>
+        </div>
+        <div class="playlist-search">
+          <input type="text" id="playlist-search" placeholder="Search playlists…" />
+        </div>
+        <div class="create-playlist-row">
+          <input type="text" id="new-playlist-name" placeholder="New playlist name…" />
+          <button id="create-playlist-btn">Create</button>
+        </div>
+        <div id="playlist-list"></div>
+      </section>
+    </main>
+
+    <div id="toast"></div>
+
+    <!-- AUDIO ELEMENT -->
+    <audio id="audio-player"></audio>
+
+    <script src="/musicplayer/script.js"></script>
+  </body>
+</html>
